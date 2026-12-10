@@ -1,5 +1,10 @@
 # Shared by ariel and calisto
-{ inputs, pkgs, ... }:
+{
+  inputs,
+  pkgs,
+  user,
+  ...
+}:
 let
   system = pkgs.stdenv.hostPlatform.system;
 
@@ -46,17 +51,6 @@ in
   i18n.defaultLocale = "pt_BR.UTF-8";
   console.useXkbConfig = true; # TTY follows each host's services.xserver.xkb
 
-  users.users.gfl = {
-    isNormalUser = true;
-    description = "Gabriel Franco Lourenço";
-    extraGroups = [
-      "wheel"
-      "networkmanager"
-      "docker"
-    ];
-    shell = pkgs.zsh;
-  };
-
   # ~/.zshrc (shell repo) runs compinit and sets the rest
   programs.zsh = {
     enable = true;
@@ -75,6 +69,7 @@ in
   # Hyprland's flake is built against unstable mesa; stable's mesa with it lags (Hyprland wiki, #5148)
   hardware.graphics.package = inputs.hyprland.inputs.nixpkgs.legacyPackages.${system}.mesa;
   security.polkit.enable = true; # hyprpolkitagent (home.nix) asks for the password
+  security.pam.services.hyprlock = { }; # without it, hyprlock can't unlock
   programs.dconf.enable = true; # GTK settings from home.nix
 
   security.rtkit.enable = true;
@@ -88,7 +83,7 @@ in
   programs.nix-ld.enable = true; # uv's standalone Pythons
   programs.nh = {
     enable = true;
-    flake = "/home/gfl/Repos/nixos";
+    flake = "/home/${user}/Repos/nixos";
     clean.enable = true;
   };
 
@@ -104,7 +99,7 @@ in
     useGlobalPkgs = true;
     useUserPackages = true;
     extraSpecialArgs = { inherit inputs; };
-    users.gfl = ../home.nix;
+    users.${user} = ../home.nix;
   };
 
   system.stateVersion = "26.11";

@@ -50,10 +50,11 @@
   outputs =
     { nixpkgs, ... }@inputs:
     let
+      # user: who runs the desktop and gets home.nix
       host =
-        name:
+        name: user:
         nixpkgs.lib.nixosSystem {
-          specialArgs = { inherit inputs; };
+          specialArgs = { inherit inputs user; };
           modules = [
             ./hosts/${name}
             ./modules/common.nix
@@ -63,8 +64,8 @@
     in
     {
       nixosConfigurations = {
-        ariel = host "ariel";
-        calisto = host "calisto";
+        ariel = host "ariel" "gfl";
+        calisto = host "calisto" "gabriel.franco"; # FreeIPA user, see hosts/calisto
       };
     };
 }
