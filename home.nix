@@ -15,7 +15,7 @@ let
 
   monoIcons = pkgs.runCommand "mono-icons" { } ''
     mkdir -p $out/share/icons
-    cp -r ${inputs.mono-icons}/MonoIcons $out/share/icons/
+    cp -r --no-preserve=mode ${inputs.mono-icons}/MonoIcons $out/share/icons/
     ${pkgs.gtk3}/bin/gtk-update-icon-cache -q -f -t $out/share/icons/MonoIcons
   '';
 
