@@ -29,14 +29,18 @@ hypr    # start Hyprland from the TTY (uwsm start hyprland-uwsm.desktop)
 
 ## Install
 
-Boot the NixOS 26.11 ISO, get online (`nmtui` on the graphical ISO), then:
+Boot the NixOS 26.11 ISO in UEFI mode, with Secure Boot off. Get online: a cable just
+works. On Wi-Fi with the minimal ISO, `sudo systemctl start wpa_supplicant`, then
+`wpa_cli` (`add_network`, `set_network 0 ssid "..."`, `set_network 0 psk "..."`,
+`enable_network 0`). Then, in the same shell for every step below:
 
 ```sh
 sudo -i
 export NIX_CONFIG="experimental-features = nix-command flakes
 extra-substituters = https://hyprland.cachix.org
 extra-trusted-public-keys = hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
-nix-shell -p git --run 'git clone https://github.com/GFLdev/nixos /tmp/nixos'
+nix-shell -p git gptfdisk parted       # git for the flake, sgdisk/partprobe for ariel
+git clone https://github.com/GFLdev/nixos /tmp/nixos
 ```
 
 ### ariel: replace FreeBSD, keep Windows
@@ -76,7 +80,7 @@ Replace `HOST` with `ariel` or `calisto`. The repo goes to root's home for now a
 moves to the desktop user's `~/Repos` after the first boot:
 
 ```sh
-mv /tmp/nixos /mnt/root/nixos && cd /mnt/root/nixos
+mkdir -p /mnt/root && mv /tmp/nixos /mnt/root/nixos && cd /mnt/root/nixos
 nixos-generate-config --no-filesystems --root /mnt --show-hardware-config > hosts/HOST/hardware-configuration.nix
 git add -A
 nixos-install --flake .#HOST          # asks for the root password
