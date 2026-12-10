@@ -248,6 +248,7 @@ in
         hypridle = "${hypr "hypridle"}/bin/hypridle";
         hyprpolkitagent = "${hypr "hyprpolkitagent"}/libexec/hyprpolkitagent";
         hyprlauncher = "${hypr "hyprlauncher"}/bin/hyprlauncher -d";
+        dunst = "${pkgs.dunst}/bin/dunst";
         astal-bar = "${astalBar}/bin/astal-bar";
       };
 }
