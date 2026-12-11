@@ -111,6 +111,7 @@ in
     claude-code
     gh
     uv
+    jetbrains-toolbox
 
     # Ops
     ansible
