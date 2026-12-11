@@ -112,6 +112,7 @@ in
     gh
     uv
     jetbrains-toolbox
+    nodejs # Claude Code plugin hooks (ponytail)
 
     # Ops
     ansible
