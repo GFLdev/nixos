@@ -24,6 +24,7 @@
   };
   # useAsTimeserver = false still defines an empty list, which drops NixOS's default pool
   networking.timeServers = options.networking.timeServers.default;
+  networking.domain = "internal.geterr.tec.br"
 
   # sudo rules come from IPA
   security.sudo.package = pkgs.sudo.override { withSssd = true; };
