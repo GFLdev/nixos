@@ -1,6 +1,7 @@
 # Office laptop: AMD, NVMe (whole disk). Logins come from the company FreeIPA (imai),
 # reachable only through netbird; joining the domain is a manual step (README).
 {
+  lib,
   options,
   pkgs,
   user,
@@ -25,6 +26,12 @@
   # useAsTimeserver = false still defines an empty list, which drops NixOS's default pool
   networking.timeServers = options.networking.timeServers.default;
   networking.domain = "internal.geterr.tec.br";
+
+  # netbird's DNS CNAMEs imai.internal to imai.tunnel, which has no HTTP/ principal in IPA
+  environment.etc."krb5.conf".text = lib.mkAfter ''
+    [libdefaults]
+     dns_canonicalize_hostname = false
+  '';
 
   # sudo rules come from IPA
   security.sudo.package = pkgs.sudo.override { withSssd = true; };
