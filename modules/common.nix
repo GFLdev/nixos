@@ -46,6 +46,7 @@ in
 
   networking.networkmanager.enable = true;
   services.netbird.enable = true;
+  hardware.bluetooth.enable = true; # bluetui (home.nix)
 
   time.timeZone = "America/Sao_Paulo";
   i18n.defaultLocale = "pt_BR.UTF-8";
