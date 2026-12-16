@@ -78,6 +78,7 @@ in
     brightnessctl
     playerctl
     hyprpwcenter
+    bluetui
     firefox
     (chromium.override { enableWideVine = true; })
     thunderbird
