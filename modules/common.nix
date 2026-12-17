@@ -81,6 +81,8 @@ in
   };
 
   virtualisation.docker.enable = true;
+  virtualisation.libvirtd.enable = true; # QEMU/KVM, driven by virt-manager (home.nix)
+  users.groups.libvirtd.members = [ user ];
   programs.nix-ld.enable = true; # uv's standalone Pythons
   programs.nh = {
     enable = true;

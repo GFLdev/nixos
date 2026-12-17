@@ -114,6 +114,7 @@ in
     uv
     jetbrains-toolbox
     insomnia
+    virt-manager # libvirtd in modules/common.nix
     nodejs # Claude Code plugin hooks (ponytail)
 
     # Ops
@@ -173,6 +174,12 @@ in
       core.autocrlf = "input";
       url."git@github.com:".insteadOf = "https://github.com/";
     };
+  };
+
+  # virt-manager talks to the system libvirtd, where the VMs and the default NAT network live
+  dconf.settings."org/virt-manager/virt-manager/connections" = {
+    autoconnect = [ "qemu:///system" ];
+    uris = [ "qemu:///system" ];
   };
 
   # Hooked in ~/.zshrc; projects use `use flake` in .envrc
