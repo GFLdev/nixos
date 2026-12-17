@@ -113,6 +113,7 @@ in
     gh
     uv
     jetbrains-toolbox
+    insomnia
     nodejs # Claude Code plugin hooks (ponytail)
 
     # Ops
