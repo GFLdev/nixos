@@ -107,6 +107,7 @@ in
     _7zz
     unrar
     unzip
+    aria2
     graphviz
     xdg-user-dirs
     claude-code
