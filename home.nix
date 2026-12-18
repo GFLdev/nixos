@@ -92,6 +92,10 @@ in
     vital
     surge-XT
     chow-tape-model
+    # Windows plugins: `wine <installer>.exe`, then `yabridgectl add <VST3 dir>; yabridgectl sync`
+    yabridge
+    yabridgectl
+    wineWow64Packages.yabridge # the Wine yabridge is built against
     ncspot
     spotifyd
     spotify-player
