@@ -207,6 +207,16 @@ in
     ".zshrc".source = link "shell/zshrc";
     ".tmux.conf".source = link "shell/tmux.conf";
     ".local/bin/screenshot".source = link "scripts/screenshot";
+    # REAPER's default plugin paths; the profile merges every package's lib/vst3 and lib/clap.
+    # Linked per file so the dirs stay writable for yabridgectl's ~/.vst3/yabridge
+    ".vst3" = {
+      source = "${config.home.path}/lib/vst3";
+      recursive = true;
+    };
+    ".clap" = {
+      source = "${config.home.path}/lib/clap";
+      recursive = true;
+    };
     # npm -g (mcp-hub) installs into ~/.local, which zshrc puts on PATH
     ".npmrc".text = "prefix=${config.home.homeDirectory}/.local\n";
   };
