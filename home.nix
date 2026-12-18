@@ -88,6 +88,10 @@ in
     pipewire.jack # pw-jack, e.g. `pw-jack mixxx` for JACK
     mixxx
     (reaper.override { jackLibrary = pipewire.jack; }) # default libjack2 wants a jackd server
+    dexed # plugins reach REAPER through ~/.vst3 and ~/.clap below
+    vital
+    surge-XT
+    chow-tape-model
     ncspot
     spotifyd
     spotify-player
