@@ -87,7 +87,7 @@ in
     # Media
     pipewire.jack # pw-jack, e.g. `pw-jack mixxx` for JACK
     mixxx
-    reaper
+    (reaper.override { jackLibrary = pipewire.jack; }) # default libjack2 wants a jackd server
     ncspot
     spotifyd
     spotify-player
