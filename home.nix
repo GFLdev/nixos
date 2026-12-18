@@ -87,6 +87,7 @@ in
     # Media
     pipewire.jack # pw-jack, e.g. `pw-jack mixxx` for JACK
     mixxx
+    reaper
     ncspot
     spotifyd
     spotify-player
